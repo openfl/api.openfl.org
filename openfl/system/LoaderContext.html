@@ -263,7 +263,25 @@ object's final URL. Then poll the value of
 <p>You do not need to set this property for AIR content running in the
 application sandbox. Content in the AIR application sandbox can call
 the <code><a href="../../openfl/display/BitmapData.html#draw">BitmapData.draw</a>()</code> method using any loaded image content as the
-source.</p></div></div><div class="field "><a name="securityDomain"></a><h3 class="anchor"><code><a href="#securityDomain"><span class="identifier">securityDomain</span></a>:<a class="type" title="openfl.system.SecurityDomain - The SecurityDomain class represents the current security &quot;sandbox,&quot; also known as a security domain." href="../../openfl/system/SecurityDomain.html">SecurityDomain</a></code></h3><div class="doc"><p>Specifies the security domain to use for a <code><a href="../../openfl/display/Loader.html#load">Loader.load</a>()</code> operation.
+source.</p></div></div><div class="field "><a name="imageDecodingPolicy"></a><h3 class="anchor"><code><a href="#imageDecodingPolicy"><span class="identifier">imageDecodingPolicy</span></a>:<a class="type" title="openfl.system.ImageDecodingPolicy - The ImageDecodingPolicy class provides values for imageDecodingPolicy in the LoaderContext class." href="../../openfl/system/ImageDecodingPolicy.html">ImageDecodingPolicy</a></code></h3><p class="availability"><em>Available on  AIR, Android, HashLink, Linux, Neko, Windows, iOS, macOS</em></p><div class="doc"><p>Specifies whether to decode image data when it is used or when it is
+loaded.
+Under the default policy, <code><a href="../../openfl/system/ImageDecodingPolicy.html#ON_DEMAND">ImageDecodingPolicy.ON_DEMAND</a></code>, the runtime
+decodes the image data when the data is needed for display or other
+purpose. This policy maintains the decoding behavior used by previous
+versions of the runtime.</p>
+<p>Under the <code><a href="../../openfl/system/ImageDecodingPolicy.html#ON_LOAD">ImageDecodingPolicy.ON_LOAD</a></code> policy, the runtime decodes
+the image immediately after it is loaded and before dispatching the
+complete event. Decoding images on load rather than on demand can
+improve animation and UI performance when several loaded images are
+displayed in quick succession, such as in a scrolling list or a cover
+flow control. On the other hand, using the onLoad policy
+indiscriminately can increase the peak memory usage of your
+application since more decoded image data might be in memory at one
+time than would be the case under the onDemand policy.</p>
+<p>Under both policies, the runtime uses the same cache and flush
+behavior after the image is decoded. The runtime can flush the decoded
+data at any time and re-decode the image the next time it is required.</p>
+<p>Native targets decode images on load whatever the policy.</p></div></div><div class="field "><a name="securityDomain"></a><h3 class="anchor"><code><a href="#securityDomain"><span class="identifier">securityDomain</span></a>:<a class="type" title="openfl.system.SecurityDomain - The SecurityDomain class represents the current security &quot;sandbox,&quot; also known as a security domain." href="../../openfl/system/SecurityDomain.html">SecurityDomain</a></code></h3><div class="doc"><p>Specifies the security domain to use for a <code><a href="../../openfl/display/Loader.html#load">Loader.load</a>()</code> operation.
 Use this property only when loading a SWF file (not an image).
 The choice of security domain is meaningful only if you are loading a
 SWF file that might come from a different domain (a different server)

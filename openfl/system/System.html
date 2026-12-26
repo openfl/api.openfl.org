@@ -132,7 +132,47 @@ application, in content in the application security sandbox.</p></div></div><div
 method, nothing in the application continues except the delivery of Socket
 events.</p>
 <p><em>For the Flash Player debugger version or the AIR Debug Launcher
-(ADL) only.</em></p></div></div><div class="field "><a name="resume"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#resume"><span class="identifier">resume</span></a>():<span class="type">Void</span></code></h3><div class="doc"><p>Resumes the application after calling <code><a href="../../openfl/system/System.html#pause">System.pause</a>()</code>.</p>
+(ADL) only.</em></p></div></div><div class="field "><a name="pauseForGCIfCollectionImminent"></a><h3 class="anchor"><code><span class="label label-meta label-meta-value" title="Used to store default values for fields and function arguments.">@:value({ imminence : 0.75 })</span><span class="label label-static">static</span><a href="#pauseForGCIfCollectionImminent"><span class="identifier">pauseForGCIfCollectionImminent</span></a>(<span style="white-space:nowrap">imminence:<span class="type">Float</span> = 0.75</span>):<span class="type">Void</span></code></h3><div class="doc"><p>Advise the garbage collector that if the collector's imminence exceeds
+the function's imminence parameter then the collector should finish the
+incremental collection cycle.</p>
+<p>The Flash Runtime garbage collector algorithm runs incrementally while
+marking memory in use. It pauses application execution when collecting
+unused portions of memory. The pause that occurs as the incremental
+collection cycle finishes can be longer than desired and can be
+observable or audible in some programs. This function allows the
+application to advise the runtime that it is a good time to both
+complete the marking and perform collection. Scheduling potential pauses
+for times when the user won't notice them makes for a better user
+experience. For example, a game might call this function upon the
+completion of a level in a game, thus reducing the chances of a pause
+occurring during gameplay.</p>
+<p>Imminence is defined as how far through marking the collector believes
+it is, and therefore how close it is to triggering a collection pause.
+The imminence argument to this function is a threshold: the garbage
+collector will be invoked only if the actual imminence exceeds the
+threshold value. Otherwise, this call returns immediately without taking
+action.</p>
+<p>By calling this function with a low imminence value, the application
+indicates that it is willing to accept that a relatively large amount of
+marking must be completed. A high imminence value, on the other hand,
+indicates that the application should be paused only if marking is
+nearly complete.  Typically, pauses are longer in the former case than
+in the latter.</p>
+<p>The amount of memory being freed does not depend on the imminence
+parameter. It only depends on the number of freeable objects. If the
+application has recently released references to large data structures
+or to a large number of objects, a low imminence parameter will tend to
+trigger a collection that will free those objects immediately.</p>
+<p><em>OpenFL target support:</em> This feature is supported on all desktop
+operating systems, on iOS, and on Android. This feature is not supported
+on the html5 target. Since most Haxe targets provide very little control
+over the behavior of their garbage collectors, this method is more
+limited in OpenFL, compared to Adobe AIR. In OpenFL, the imminence
+parameter will always trigger garbage collection if its value is less
+than <code>0.25</code>. If the imminence parameter's value is equal to greater than
+<code>0.25</code>, garbage collection will not be triggered.</p><p class="javadoc">Parameters:</p><table class="table table-bordered params"><tr><th style="width:25%;"><code>imminence</code></th><td><p>A number between 0 and 1, where 0 means less imminent
+and 1 means most imminent. Values less than 0 default to 0.25. Values
+greater than 1.0 default to 1.0. NaN defaults to 0.75</p></td></tr></table></div></div><div class="field "><a name="resume"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#resume"><span class="identifier">resume</span></a>():<span class="type">Void</span></code></h3><div class="doc"><p>Resumes the application after calling <code><a href="../../openfl/system/System.html#pause">System.pause</a>()</code>.</p>
 <p><em>For the Flash Player debugger version or the AIR Debug Launcher
 (ADL) only.</em></p></div></div><div class="field "><a name="setClipboard"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#setClipboard"><span class="identifier">setClipboard</span></a>(<span style="white-space:nowrap">string:<span class="type">String</span></span>):<span class="type">Void</span></code></h3><div class="doc"><p>Replaces the contents of the Clipboard with a specified text string. This
 method works from any security context when called as a result of a user

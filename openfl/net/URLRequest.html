@@ -84,7 +84,12 @@ Center Topic: <a href="http://www.adobe.com/go/devnet_security_en">Security</a>.
 rather than Unicode. If <code><a href="../../openfl/system/System.html#useCodePage">System.useCodePage</a></code> is
 <code>false</code>, the request is encoded using Unicode, rather than the
 system code page.</p><p class="javadoc">Parameters:</p><table class="table table-bordered params"><tr><th style="width:25%;"><code>url</code></th><td><p>The URL to be requested. You can set the URL later by using the
-<code>url</code> property.</p></td></tr></table></div></div></div><h3 class="section">Variables</h3><div class="fields"><div class="field "><a name="contentType"></a><h3 class="anchor"><code><a href="#contentType"><span class="identifier">contentType</span></a>:<span class="type">String</span></code></h3><div class="doc"><p>The MIME content type of the content in the the <code>data</code>
+<code>url</code> property.</p></td></tr></table></div></div></div><h3 class="section">Variables</h3><div class="fields"><div class="field "><a name="cacheResponse"></a><h3 class="anchor"><code><a href="#cacheResponse"><span class="identifier">cacheResponse</span></a>:<span class="type">Bool</span></code></h3><div class="doc"><p>Specifies whether successful response data should be cached for this
+request. In Adobe AIR, <code>true</code> uses the operating system's HTTP cache.</p>
+<p><strong>Note:</strong> OpenFL keeps no HTTP cache of its own, so this property only
+has an effect on the Flash/AIR target.</p>
+<p>The default value is initialized from the
+<code><a href="../../openfl/net/URLRequestDefaults.html#cacheResponse">URLRequestDefaults.cacheResponse</a></code> property.</p></div></div><div class="field "><a name="contentType"></a><h3 class="anchor"><code><a href="#contentType"><span class="identifier">contentType</span></a>:<span class="type">String</span></code></h3><div class="doc"><p>The MIME content type of the content in the the <code>data</code>
 property.</p>
 <p>The default value is
 <code>application/x-www-form-urlencoded</code>.</p>
@@ -230,7 +235,12 @@ IPv6 on your networking interfaces. For more information, see the Help for
 the operating system hosting the data. If IPv6 is supported on the hosting
 system, you can specify numeric IPv6 literal addresses in URLs enclosed in
 brackets([]), as in the following.
-<code>rtmp://[2001:db8:ccc3:ffff:0:444d:555e:666f]:1935/test</code></p></div></div><div class="field "><a name="userAgent"></a><h3 class="anchor"><code><a href="#userAgent"><span class="identifier">userAgent</span></a>:<span class="type">String</span></code></h3><div class="doc"><p>Specifies the user-agent string to be used in the HTTP request.</p>
+<code>rtmp://[2001:db8:ccc3:ffff:0:444d:555e:666f]:1935/test</code></p></div></div><div class="field "><a name="useCache"></a><h3 class="anchor"><code><a href="#useCache"><span class="identifier">useCache</span></a>:<span class="type">Bool</span></code></h3><div class="doc"><p>Specifies whether the local cache should be consulted before this
+URLRequest fetches data.</p>
+<p><strong>Note:</strong> OpenFL keeps no HTTP cache of its own, so this property only
+has an effect on the Flash/AIR target.</p>
+<p>The default value is initialized from the <code><a href="../../openfl/net/URLRequestDefaults.html#useCache">URLRequestDefaults.useCache</a></code>
+property.</p></div></div><div class="field "><a name="userAgent"></a><h3 class="anchor"><code><a href="#userAgent"><span class="identifier">userAgent</span></a>:<span class="type">String</span></code></h3><div class="doc"><p>Specifies the user-agent string to be used in the HTTP request.</p>
 <p>The default value is the same user agent string that is used by OpenFL on native
 targets, by the web browser or by Flash Player (depending upon the target).</p>
 <p><strong>Note:</strong> This property does not affect the user agent string when the

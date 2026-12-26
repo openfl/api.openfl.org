@@ -94,7 +94,32 @@ If an application needs to communicate with servers released prior to
 Flash Player 9, set the NetConnection object's <code>objectEncoding</code>
 property.</p>
 <p>The following code creates a NetConnection object:</p>
-<pre><code class="prettyprint haxe">var nc = new NetConnection();</code></pre></div></div></div><h3 class="section">Methods</h3><div class="fields"><div class="field "><a name="connect"></a><h3 class="anchor"><code><span class="label label-meta label-meta-value" title="Used to store default values for fields and function arguments.">@:value({ p5 : null, p4 : null, p3 : null, p2 : null, p1 : null })</span><a href="#connect"><span class="identifier">connect</span></a>(<span style="white-space:nowrap">command:<span class="type">String</span>,</span> <span style="white-space:nowrap">?p1:Unknown,</span> <span style="white-space:nowrap">?p2:Unknown,</span> <span style="white-space:nowrap">?p3:Unknown,</span> <span style="white-space:nowrap">?p4:Unknown,</span> <span style="white-space:nowrap">?p5:Unknown</span>):<span class="type">Void</span></code></h3><div class="doc"><p>Creates a two-way connection to an application on Flash Media Server
+<pre><code class="prettyprint haxe">var nc = new NetConnection();</code></pre></div></div></div><h3 class="section">Methods</h3><div class="fields"><div class="field "><a name="close"></a><h3 class="anchor"><code><a href="#close"><span class="identifier">close</span></a>():<span class="type">Void</span></code></h3><div class="doc"><p>Closes the connection that was opened locally or to the server and
+dispatches a <code>netStatus</code> event with a <code>code</code> property of
+<code><a href="../../openfl/net/NetConnection.html#Closed">NetConnection.Connect.Closed</a></code>.
+This method disconnects all NetStream objects running over the
+connection. Any queued data that has not been sent is discarded. (To
+terminate local or server streams without closing the connection, use
+<code><a href="../../openfl/net/NetStream.html#close">NetStream.close</a>()</code>.) If you close the connection and then want to
+create a new one, you must create a new NetConnection object and call
+the <code>connect()</code> method again.</p>
+<p>The <code>close()</code> method also disconnects all remote shared objects
+running over this connection. However, you don't need to recreate the
+shared object to reconnect. Instead, you can just call
+<code><a href="../../openfl/net/SharedObject.html#connect">SharedObject.connect</a>()</code> to reestablish the connection to the shared
+object. Also, any data in the shared object that was queued when you
+issued <code><a href="../../openfl/net/NetConnection.html#close">NetConnection.close</a>()</code> is sent after you reestablish a
+connection to the shared object.</p>
+<p>With Flash Media Server, the best development practice is to call
+<code>close()</code> when the client no longer needs the connection to the
+server. Calling <code>close()</code> is the fastest way to clean up unused
+connections. You can configure the server to close idle connections
+automatically as a back-up measure. For more information, see the <em>&lt;a
+href="<a href="http://www.adobe.com/support/documentation">http://www.adobe.com/support/documentation</a>"
+scope="external">Flash Media Server Configuration and Administration
+Guide</a></em>.</p>
+<p>OpenFL only connects locally (<code>connect(null)</code>): closing dispatches the
+event, without stopping the NetStream objects using the connection.</p></div></div><div class="field "><a name="connect"></a><h3 class="anchor"><code><span class="label label-meta label-meta-value" title="Used to store default values for fields and function arguments.">@:value({ p5 : null, p4 : null, p3 : null, p2 : null, p1 : null })</span><a href="#connect"><span class="identifier">connect</span></a>(<span style="white-space:nowrap">command:<span class="type">String</span>,</span> <span style="white-space:nowrap">?p1:Unknown,</span> <span style="white-space:nowrap">?p2:Unknown,</span> <span style="white-space:nowrap">?p3:Unknown,</span> <span style="white-space:nowrap">?p4:Unknown,</span> <span style="white-space:nowrap">?p5:Unknown</span>):<span class="type">Void</span></code></h3><div class="doc"><p>Creates a two-way connection to an application on Flash Media Server
 or to Flash Remoting, or creates a two-way network endpoint for RTMFP
 peer-to-peer group communication. To report its status or an error
 condition, a call to <code><a href="../../openfl/net/NetConnection.html#connect">NetConnection.connect</a>()</code> dispatches a

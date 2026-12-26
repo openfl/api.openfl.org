@@ -56,7 +56,18 @@ table {
 in the following:</p></td></tr></table></div></div><div class="field "><a name="clearTimeout"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#clearTimeout"><span class="identifier">clearTimeout</span></a>(<span style="white-space:nowrap">id:<span class="type">UInt</span></span>):<span class="type">Void</span></code></h3><div class="doc"><p>Cancels a specified <code>setTimeout()</code> call.</p><p class="javadoc">Parameters:</p><table class="table table-bordered params"><tr><th style="width:25%;"><code>id</code></th><td><p>The ID of the <code>setTimeout()</code> call, which you set to a variable, as in
 the following</p></td></tr></table></div></div><div class="field "><a name="decodeURIComponent"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#decodeURIComponent"><span class="identifier">decodeURIComponent</span></a>(<span style="white-space:nowrap">value:<span class="type">String</span></span>):<span class="type">String</span></code></h3><div class="doc"><p>Decodes an encoded URI component into a string. Returns a string in
 which all characters previously escaped by the <code>encodeURIComponent</code>
-function are restored to their uncoded representation.</p></div></div><div class="field "><a name="describeType"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#describeType"><span class="identifier">describeType</span></a>(<span style="white-space:nowrap">value:<span class="type">Dynamic</span></span>):<span class="type">Xml</span></code></h3><div class="doc"><p>Produces an <code>Xml</code> object that describes the Haxe object named as the
+function are restored to their uncoded representation.</p></div></div><div class="field "><a name="delete"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#delete"><span class="identifier">delete</span></a>(<span style="white-space:nowrap">object:<span class="type">Dynamic</span>,</span> <span style="white-space:nowrap">name:<span class="type">Dynamic</span></span>):<span class="type">Bool</span></code></h3><div class="doc"><p>Removes a property of an XML or XMLList object, as the <code>delete</code>
+operator of ActionScript 3.0 does. Haxe does not have the operator.</p>
+<pre><code class="prettyprint haxe">Lib.delete(xml, "item");       // delete xml.item
+Lib.delete(xml, "@id");        // delete xml.@id
+Lib.delete(xml, "*");          // delete xml.*
+Lib.delete(xml.item, 0);       // delete xml.item[0]
+Lib.delete(xml, qname);        // delete xml[qname]</code></pre>
+<p>@<code> names an attribute, and </code>"<em>"<code> and </code>"@</em>"` name every child
+and every attribute.</p><p class="javadoc">Parameters:</p><table class="table table-bordered params"><tr><th style="width:25%;"><code>object</code></th><td><p>The XML or XMLList object that has the property.</p></td></tr><tr><th style="width:25%;"><code>name</code></th><td><p>The name of the property, as a String or a QName object,
+or the index of an item of an XMLList object. A String that starts
+with `</p></td></tr></table><p class="javadoc">Returns:</p><div class="indent inline-content"><p><code>true</code>. For an object that is not XML, whether the field was
+there to remove.</p></div></div></div><div class="field "><a name="describeType"></a><h3 class="anchor"><code><span class="label label-static">static</span><a href="#describeType"><span class="identifier">describeType</span></a>(<span style="white-space:nowrap">value:<span class="type">Dynamic</span></span>):<span class="type">Xml</span></code></h3><div class="doc"><p>Produces an <code>Xml</code> object that describes the Haxe object named as the
 parameter of the method. This method implements the programming concept
 of reflection for OpenFL.</p>
 <p><em>OpenFL target support:</em> Not currently supported, except when targeting AIR.</p>
